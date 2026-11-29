@@ -4,8 +4,6 @@
 
 > Three state-space modeling and modern control labs completed at **Hochschule Darmstadt** covering **multi-variable state-space representation & disturbance modeling** on a 3-Tank hydraulic plant, **6-state pole placement with prefilter $V$** on a Torsional Spring-Mass-Damper (TSMD), and **extended PI state-feedback control (Pole Placement vs. LQR)** on a 2D Ball-Balancing-Board.
 
-![Ball-Balancing-Board LQR Step Response](media/lab3_ball_balancing_lqr.png)
-
 ## Lab Overview
 
 | Lab | System / Hardware | Core Methods & Deliverables |
@@ -50,6 +48,8 @@
 * **Controller Comparison (`Lab3_StateSpace_BallBalancing_Full.m`, `BallBalancingPlantLab.slx`):**
   * **Pole Placement:** Designed extended 5-state PI feedback ($K_P = 1$) for $t_{S,98\%} = 4\text{ s}$ with both 0% overshoot and 4–5% overshoot specs (non-dominant poles $5\times$ further left).
   * **LQR Optimal Control ($Q(5,5) = 1000$, $R = 60$, $w = 0.2\text{ m}$ step):** Achieved smooth, zero-steady-state-error positioning—ball position $x_1$ peaks gently at $\sim 0.217\text{ m}$ ($\sim 8.5\%$ overshoot at $t \approx 10\text{ s}$) and settles cleanly to $0.20\text{ m}$ by $t \approx 18\text{ s}$, with peak ball velocity $0.04\text{ m/s}$ and very modest crank deflection ($+0.54^\circ$ / $-0.32^\circ$, well inside $\pm 45^\circ$ saturation).
+
+![Lab 3 Ball-Balancing-Board LQR Step Response](media/lab3_ball_balancing_lqr.png)
 
 | Control Architecture | Reference Tracking | Constant Disturbance Rejection | Actuator Behavior |
 | :--- | :--- | :--- | :--- |
