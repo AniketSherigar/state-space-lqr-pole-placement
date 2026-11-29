@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | **Lab 1** (`lab01_three_tank/`) | 3-Level RC Network & 3-Tank Hydraulic System (3 States) | State-space formulation, eigenvalue stability, 99% settling time estimation, 3D state trajectories, leak disturbance modeling ($F\cdot z$), and SISO → MIMO extension |
 | **Lab 2** (`lab02_torsional_smd/`) | 3-Mass Torsional Spring-Mass-Damper (6 States) | 6-state mechanical modeling ($\varphi_{1..3}, \dot{\varphi}_{1..3}$), controllability/observability checks, integrator-based Simulink plant, state-feedback pole placement + prefilter $V$, and disturbance torque testing |
-| **Lab 3** (`lab03_ball_balancing/`) | 2D Ball-Balancing-Board (4 Plant States + 1 PI State) | $PT_2$ servo identification, rolling-sphere dynamics, extended PI state-feedback via Pole Placement ($t_{S,98\%} = 4\text{ s}$) and LQR ($Q, R$ Riccati tuning), and hardware validation |
+| **Lab 3** (`lab03_ball_balancing/`) | 2D Ball-Balancing-Board (4 Plant States + 1 PI State) | $PT_2$ servo identification, rolling-sphere dynamics, extended PI state-feedback via Pole Placement (<i>t</i><sub>S,98%</sub> = 4 s) and LQR ($Q, R$ Riccati tuning), and hardware validation |
 
 ---
 
@@ -19,12 +19,12 @@
 ### Lab 1: State-Space Representation & Leak Disturbance Analysis
 * **3-Level RC Network (`PrepTask.m`):** Modeled a 3-stage cascaded RC network ($R_i = 4$, $C_i = 1$) in state space, confirming real negative poles (asymptotically stable, non-oscillatory) across forced step and unforced initial-condition responses.
 * **3-Tank Hydraulic System (`LabTask.m`, `ThreeTank_f.slx`, `ThreeTank_h.slx`):**
-  * Built the linearized 3-state tank model ($x = [h_1, h_2, h_3]^T$), analyzed eigenvalues to verify stability, and plotted 3D unforced trajectories for $x_0 = [60\%, 50\%, 40\%]^T$ and $[0\%, 0\%, 40\%]^T$.
+  * Built the linearized 3-state tank model ($x = [h_1, h_2, h_3]^T$), analyzed eigenvalues to verify stability, and plotted 3D unforced trajectories for $x_0 = [60, 50, 40]^T$ % and $[0, 0, 40]^T$ %.
   * **SISO Disturbance Simulation (`ThreeTank_f.slx`, $t \in [0, 10000]\text{ s}$):**
-    * **$t = 0\text{ s}$ ($u = 10\%$):** Tank levels settle at $h_1 \approx 32\%$, $h_2 \approx 28.5\%$, $h_3 \approx 26.5\%$.
-    * **$t = 2000\text{ s}$ ($u: 10\% \to 25\%$):** Levels rise smoothly to $h_1 \approx 80.5\%$, $h_2 \approx 71.5\%$, $h_3 \approx 66.5\%$.
-    * **$t = 4000\text{ s}$ (Tank 1 leak $z_1 = -2\%$):** Levels drop to $h_1 \approx 69\%$, $h_2 \approx 61.5\%$, $h_3 \approx 57.5\%$.
-    * **$t = 6000\text{ s}$ (Tank 2 leak $z_2 = -5\%$):** Levels settle at $h_1 \approx 44\%$, $h_2 \approx 35.5\%$, $h_3 \approx 33\%$.
+    * **$t = 0\text{ s}$ ($u$ = 10%):** Tank levels settle at $h_1 \approx$ 32%, $h_2 \approx$ 28.5%, $h_3 \approx$ 26.5%.
+    * **$t = 2000\text{ s}$ ($u$: 10% → 25%):** Levels rise smoothly to $h_1 \approx$ 80.5%, $h_2 \approx$ 71.5%, $h_3 \approx$ 66.5%.
+    * **$t = 4000\text{ s}$ (Tank 1 leak $z_1$ = -2%):** Levels drop to $h_1 \approx$ 69%, $h_2 \approx$ 61.5%, $h_3 \approx$ 57.5%.
+    * **$t = 6000\text{ s}$ (Tank 2 leak $z_2$ = -5%):** Levels settle at $h_1 \approx$ 44%, $h_2 \approx$ 35.5%, $h_3 \approx$ 33%.
   * Extended the model to a **2-input MIMO system** (`ThreeTank_h.slx`) by adding an auxiliary inflow $u_2$ into Tank 3 ($k_{in2} = 0.034$).
 
 ![Lab 1 3-Tank State Responses with Disturbances](media/lab1_three_tank_response.png)
@@ -46,15 +46,15 @@
 ### Lab 3: Ball-Balancing-Board — Extended PI State-Feedback (Pole Placement vs. LQR)
 * **Identification & Modeling (`Lab3_Prep_AllTasks_v2.m`, `BallBalancingPlant.slx`):** Identified the position-controlled servo as a $PT_2$ subsystem from its measured step response ($t_r = 0.207\text{ s}$ to $30^\circ$), derived rolling acceleration gain $K_B$ ($\alpha = 15^\circ \to \beta = 3.5^\circ$), and built the 4-state open-loop unstable plant ($x = [p_B, v_B, \alpha, v_\alpha]^T$, crank limits $\pm 45^\circ$).
 * **Controller Comparison (`Lab3_StateSpace_BallBalancing_Full.m`, `BallBalancingPlantLab.slx`):**
-  * **Pole Placement:** Designed extended 5-state PI feedback ($K_P = 1$) for $t_{S,98\%} = 4\text{ s}$ with both 0% overshoot and 4–5% overshoot specs (non-dominant poles $5\times$ further left).
-  * **LQR Optimal Control ($Q(5,5) = 1000$, $R = 60$, $w = 0.2\text{ m}$ step):** Achieved smooth, zero-steady-state-error positioning—ball position $x_1$ peaks gently at $\sim 0.217\text{ m}$ ($\sim 8.5\%$ overshoot at $t \approx 10\text{ s}$) and settles cleanly to $0.20\text{ m}$ by $t \approx 18\text{ s}$, with peak ball velocity $0.04\text{ m/s}$ and very modest crank deflection ($+0.54^\circ$ / $-0.32^\circ$, well inside $\pm 45^\circ$ saturation).
+  * **Pole Placement:** Designed extended 5-state PI feedback ($K_P = 1$) for <i>t</i><sub>S,98%</sub> = 4 s with both 0% overshoot and 4–5% overshoot specs (non-dominant poles $5\times$ further left).
+  * **LQR Optimal Control ($Q(5,5) = 1000$, $R = 60$, $w = 0.2\text{ m}$ step):** Achieved smooth, zero-steady-state-error positioning—ball position $x_1$ peaks gently at $\sim 0.217\text{ m}$ (~8.5% overshoot at $t \approx 10\text{ s}$) and settles cleanly to $0.20\text{ m}$ by $t \approx 18\text{ s}$, with peak ball velocity $0.04\text{ m/s}$ and very modest crank deflection ($+0.54^\circ$ / $-0.32^\circ$, well inside $\pm 45^\circ$ saturation).
 
 ![Lab 3 Ball-Balancing-Board LQR Step Response](media/lab3_ball_balancing_lqr.png)
 
 | Control Architecture | Reference Tracking | Constant Disturbance Rejection | Actuator Behavior |
 | :--- | :--- | :--- | :--- |
 | **State Feedback + Prefilter $V$ (Lab 2)** | Zero steady-state error | Leaves permanent steady-state offset | Sharp initial torque spike ($-6.6\text{ Nm}$) under aggressive pole placement |
-| **PI State-Feedback via Pole Placement (Lab 3)** | Exact $t_{S,98\%} = 4\text{ s}$ target | Eliminates steady-state error across angle/velocity/position steps | Higher crank effort when pushing non-dominant poles far left |
+| **PI State-Feedback via Pole Placement (Lab 3)** | Exact <i>t</i><sub>S,98%</sub> = 4 s target | Eliminates steady-state error across angle/velocity/position steps | Higher crank effort when pushing non-dominant poles far left |
 | **PI State-Feedback via LQR (Lab 3, $R = 60$)** | Smooth convergence to $0.20\text{ m}$ | Eliminates steady-state error; tunable via $Q(5,5)$ | Low, smooth crank angle ($< 0.6^\circ$ peak), hardware-friendly |
 
 ---
