@@ -97,5 +97,5 @@
 * Open any lab folder in MATLAB and run its `.m` script (`PrepTask.m`, `LabTask.m`, `LabTasks.m`, or `Lab3_StateSpace_BallBalancing_Full.m`)—each script defines the workspace matrices (`A, B, C, D, F, K, V`) and executes the corresponding `.slx` model automatically.
 
 ```bash
-git clone [https://github.com/](https://github.com/)Anniii001/state-space-lqr-pole-placement.git
+git clone [https://github.com/](https://github.com/)AniketSherigar/state-space-lqr-pole-placement.git
 ```
